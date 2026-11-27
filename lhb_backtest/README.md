@@ -47,6 +47,8 @@ python -m pytest -q tests/test_intraday_comparison.py
 
 For the full software suite, run `python -m pytest -q`. Tests use local temporary storage. Historical simulations require configured inputs. The ETF acquisition tool also requires the optional `etf` dependency group and network access.
 
+Some synthetic tests start a numerical worker. On Windows the public runner checks available commit capacity as well as physical memory. If it reports `Insufficient Windows commit headroom`, the job stays `planned`. The error gives the observed capacity and the amount required to start that job. [Worker resource checks](src/researchops/resources.py)
+
 ## Run with your own inputs
 
 1. Set data locations in the configuration templates and make sure the input contains the instruments, trading calendar and dates your study needs. [Configuration](config) · [Data contract](docs/DATA_CONTRACT.md)

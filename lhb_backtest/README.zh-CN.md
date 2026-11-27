@@ -47,6 +47,8 @@ python -m pytest -q tests/test_intraday_comparison.py
 
 完整软件回归使用 `python -m pytest -q`，测试会使用本地临时空间。历史模拟需要配置相应的数据。实际获取 ETF 行情还需安装可选的 `etf` 依赖组并访问网络。
 
+部分合成测试会启动数值工作进程。Windows 下，公开版执行器会同时检查空闲物理内存和系统可承诺内存。如果出现 `Insufficient Windows commit headroom`，任务会保持 `planned`。错误信息列出当时可用的额度，以及该任务启动所需的额度。[工作进程资源检查](src/researchops/resources.py)
+
 ## 接入自己的数据
 
 1. 在配置模板中填写数据位置，检查标的范围、交易日历和研究区间是否齐全。[配置目录](config) · [数据约定](docs/DATA_CONTRACT.md)

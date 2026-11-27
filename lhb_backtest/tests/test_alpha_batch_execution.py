@@ -331,16 +331,19 @@ def test_parent_observation_and_collector_share_first_writer_guard(completed,mon
     original=(job/"execution_stats.json").read_bytes()
     launch=json.loads((job/"launch.json").read_text(encoding="utf-8"))
     normal=json.loads(original)
+    # Recovery performs source binding before reaching this barrier.
+    # Bound the wait without treating filesystem latency as a locking failure.
+    barrier_timeout=30
     entered=threading.Event();writer_started=threading.Event()
     real_audit=alpha_output_audit.audit_output
     def controlled_audit(*args):
         if first=="collector":
             entered.set()
-            assert writer_started.wait(1)
+            assert writer_started.wait(barrier_timeout)
         return real_audit(*args)
     def parent():
         if first=="collector":
-            assert entered.wait(1)
+            assert entered.wait(barrier_timeout)
             writer_started.set()
         return alpha_execution._record_observation(job,normal)
     try:
@@ -364,8 +367,8 @@ def test_parent_observation_and_collector_share_first_writer_guard(completed,mon
             with ThreadPoolExecutor(max_workers=2) as pool:
                 future_parent=pool.submit(parent)
                 future_collector=pool.submit(ops.recover,ex["id"])
-                final=future_collector.result(timeout=10)
-                future_parent.result(timeout=10)
+                final=future_collector.result(timeout=barrier_timeout+5)
+                future_parent.result(timeout=barrier_timeout+5)
         saved=json.loads((job/"execution_stats.json").read_text(encoding="utf-8"))
         assert saved["parent_observed_to_exit"]==(first=="parent")
         assert final["status"]=="completed" and verify_completed(ops,final)["verified"]
