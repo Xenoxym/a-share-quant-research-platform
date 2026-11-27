@@ -81,7 +81,7 @@
 
 ## 6. 阶段路线：先闭合一条链，再扩大研究规模
 
-![阶段依赖和并行轨道](../research/codex_delivery_plan_20261005/diagrams/roadmap.svg)
+![阶段依赖和并行轨道](diagrams/roadmap.svg)
 
 | 阶段 | 交付能力 | 进入下一阶段的门槛 |
 |---|---|---|
@@ -186,7 +186,7 @@ GitHub托管CI运行软件与合成数据检查。它不下载完整行情、不
 
 ## 11. 当前基线检查如何解读
 
-首轮记录：[baseline_01摘要](../research/codex_delivery_plan_20261005/baseline_01/summary.json)、[首轮JUnit](../research/codex_delivery_plan_20261005/baseline_01/pytest.xml)；短路径复核记录：[baseline_02摘要](../research/codex_delivery_plan_20261005/baseline_02/summary.json)、[第二轮JUnit](../research/codex_delivery_plan_20261005/baseline_02/pytest.xml)。最终427/429及2失败以第二轮为准，首轮保留路径错误。共两次有界pytest、一次只读ruff，没有为本任务修复旧代码。
+首轮记录：baseline_01摘要（本机存档）、首轮JUnit（本机存档）；短路径复核记录：baseline_02摘要（本机存档）、第二轮JUnit（本机存档）。最终427/429及2失败以第二轮为准，首轮保留路径错误。共两次有界pytest、一次只读ruff，没有为本任务修复旧代码。
 
 短路径复核仍有2项通知测试失败，当前软件发布门槛未通过。二者都已处于 `needs_attention`，未生成成功通知；差异在错误预期：当前 `synthesis_notice_schema` 把允许的证据ID枚举进结构，未知ID先被结构检查拒绝，测试还期待后续“双复核/关联证据”文案。需要在R3核定稳定的错误合同，并分别覆盖结构拒绝和业务拒绝；不能简单删掉负面用例或放宽证据约束。本轮只做定位，不修改生产代码或断言，也不能由这两条状态断言推导整个通知系统正确。
 

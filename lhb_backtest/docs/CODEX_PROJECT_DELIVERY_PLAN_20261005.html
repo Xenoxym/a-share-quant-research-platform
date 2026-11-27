@@ -204,7 +204,7 @@ margin:18px 0;padding:8px 20px;background:#f2f6fc}
 </ol>
 <p>验收应能失败，并回答本阶段解决了什么问题或消除了什么不确定性。不要把“代码已写”“两人接受”“哈希一致”当成研究目标。</p>
 <h2>6. 阶段路线：先闭合一条链，再扩大研究规模</h2>
-<p><img src="../research/codex_delivery_plan_20261005/diagrams/roadmap.svg" alt="阶段依赖和并行轨道"></p>
+<p><img src="diagrams/roadmap.svg" alt="阶段依赖和并行轨道"></p>
 <table>
 <thead>
 <tr>
@@ -560,7 +560,7 @@ margin:18px 0;padding:8px 20px;background:#f2f6fc}
 <p>GitHub托管CI运行软件与合成数据检查。它不下载完整行情、不读取本机研究库、不启动真实Codex付费循环。真实数据验收在本机输出可公开的概要和哈希；大证据本机留存。将来要接可信自托管runner时，单独设计访问与资源隔离，不在首版实现。</p>
 <p>首期建议Python3.12的Linux与Windows两个CI作业；本轮只实际检查Windows3.12.2旧环境，其他组合未验收。pyproject声明最低3.10，应增加3.10兼容验收，或以证据修改支持范围。依赖锁/constraints按平台与extras明确，不能把Windows全环境导出当成所有平台锁。</p>
 <h2>11. 当前基线检查如何解读</h2>
-<p>首轮记录：<a href="../research/codex_delivery_plan_20261005/baseline_01/summary.json">baseline_01摘要</a>、<a href="../research/codex_delivery_plan_20261005/baseline_01/pytest.xml">首轮JUnit</a>；短路径复核记录：<a href="../research/codex_delivery_plan_20261005/baseline_02/summary.json">baseline_02摘要</a>、<a href="../research/codex_delivery_plan_20261005/baseline_02/pytest.xml">第二轮JUnit</a>。最终427/429及2失败以第二轮为准，首轮保留路径错误。共两次有界pytest、一次只读ruff，没有为本任务修复旧代码。</p>
+<p>首轮记录：baseline_01摘要（本机存档）、首轮JUnit（本机存档）；短路径复核记录：baseline_02摘要（本机存档）、第二轮JUnit（本机存档）。最终427/429及2失败以第二轮为准，首轮保留路径错误。共两次有界pytest、一次只读ruff，没有为本任务修复旧代码。</p>
 <p>短路径复核仍有2项通知测试失败，当前软件发布门槛未通过。二者都已处于 <code>needs_attention</code>，未生成成功通知；差异在错误预期：当前 <code>synthesis_notice_schema</code> 把允许的证据ID枚举进结构，未知ID先被结构检查拒绝，测试还期待后续“双复核/关联证据”文案。需要在R3核定稳定的错误合同，并分别覆盖结构拒绝和业务拒绝；不能简单删掉负面用例或放宽证据约束。本轮只做定位，不修改生产代码或断言，也不能由这两条状态断言推导整个通知系统正确。</p>
 <p>&lt;!-- BASELINE_RESULT --&gt;</p>
 <p>首轮：429项，47项setup错误、1项失败；大部分指向我设置的过深临时路径，日志保留。Ruff只读检查记录1939项问题，主要是长行、分号和导入顺序，未自动修复。</p>

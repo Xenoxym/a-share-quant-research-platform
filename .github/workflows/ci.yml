@@ -41,4 +41,7 @@ jobs:
       - run: python -m pip install -e ".[research,dev]"
       - run: python -m pytest -q --basetemp ../.qa_ci
       - run: python -m pip wheel --no-deps . --wheel-dir ../dist
-      - run: python tools/technical_research.py template
+      - run: python tools/start.py --list
+      - run: python tools/start.py ashare template
+      - run: python tools/start.py crypto
+      - run: python tools/start.py etf

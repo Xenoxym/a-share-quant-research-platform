@@ -1279,7 +1279,7 @@ RSS上限从单worker全额准入门槛改为运行保护线；无其他预约�
 
 尚缺第二来源核对并解决供应商价量偏差、北交所/1分钟/逐笔及研究接入。下一步先核对已定位差异，再决定用途及是否批量；不扩大本轮采集。
 
-[本轮报告](INTRADAY_DATA_20261013.html) · [项目地图](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设记录](BUILD_PROGRESS_20261006.md)
+本轮报告（本机存档） · [项目地图](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设记录](BUILD_PROGRESS_20261006.md)
 
 
 ## 2026-10-13：五项缺口的首批施工
@@ -1318,7 +1318,7 @@ RSS上限从单worker全额准入门槛改为运行保护线；无其他预约�
 
 最终240项相关回归41.79秒通过；一次限定独立复核指出可变日期不能隐藏同类错误、登记须在首次运行前绑定计划，两项修复并补反例。最终未发现启动阻断。最后一次复核内存复验与两次只读命令遇到执行器启动文件占用错误，均发生在Python启动前；通过正常进程读取到完整回归结果，无额外下载重试。准备计划后的真实收据复用成功。
 
-计划／进度／后台日志在`research/intraday_15min_2020_20261013/`，下载仍在`data/raw/intraday/baostock/15min/`。机器开机联网时持续运行，未知中断不自动重启、失败不清空预算；网络故障或连续同类结构失败会停下。未完成的是全市场数据及最终覆盖／例外清单；后续沿用原计划接续，日线差异不在本轮调查。详见[当前采集报告](INTRADAY_DATA_20261013.html)。
+计划／进度／后台日志在`research/intraday_15min_2020_20261013/`，下载仍在`data/raw/intraday/baostock/15min/`。机器开机联网时持续运行，未知中断不自动重启、失败不清空预算；网络故障或连续同类结构失败会停下。未完成的是全市场数据及最终覆盖／例外清单；后续沿用原计划接续，日线差异不在本轮调查。详见当前采集报告（本机存档）。
 
 [项目总览](PROJECT_MAP.html) · [完整蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [施工计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设记录](BUILD_PROGRESS_20261006.md)
 
@@ -1328,7 +1328,7 @@ RSS上限从单worker全额准入门槛改为运行保护线；无其他预约�
 
 根据四股三年实际压缩字节外推5500股：5／15／30／60分钟标准表分别约5.17／1.91／1.01／0.56 GB；原始加标准约9.38／3.49／1.87／1.03 GB，不含备份等。保留同源日线质量限制，没有全市场下载或接入研究账户。
 
-增加一个只读跨频率比较入口，复用收据与证券代码规范；修正独立复核指出的首尾缺失分母问题。新增21项反例／小样本通过，最终229项相关回归35.64秒通过；限定独立工程复核核验47个内容哈希及年度覆盖，无剩余阻断。结果、失败日志和冻结实现均在`research/intraday_cross_frequency_20261013/`。供应商差异根因及独立来源对照仍未完成，下一步应针对差异日期核查另一数据源。详见[本轮数据报告](INTRADAY_DATA_20261013.html)。Token未知。
+增加一个只读跨频率比较入口，复用收据与证券代码规范；修正独立复核指出的首尾缺失分母问题。新增21项反例／小样本通过，最终229项相关回归35.64秒通过；限定独立工程复核核验47个内容哈希及年度覆盖，无剩余阻断。结果、失败日志和冻结实现均在`research/intraday_cross_frequency_20261013/`。供应商差异根因及独立来源对照仍未完成，下一步应针对差异日期核查另一数据源。详见本轮数据报告（本机存档）。Token未知。
 
 [项目总览](PROJECT_MAP.html) · [完整蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [施工计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设记录](BUILD_PROGRESS_20261006.md)
 
@@ -1353,7 +1353,7 @@ RSS上限从单worker全额准入门槛改为运行保护线；无其他预约�
 
 新增有限计划驱动入口、响应与实现快照、离线日线核对。独立工程复核提出预算NaN和关闭连接收据问题，已修并通过复核，数值解析未变；最终测试见报告链接。未修改正式日线、未接回测、未重启其他Chat的BaoStock采集。下一步验证更长历史档案源，不能用日线人为修造分钟数据。Token未知。
 
-[本轮报告](TDX_PROGRAMMATIC_15MIN_20261014.html) · [项目总览](PROJECT_MAP.html) · [完整蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
+本轮报告（本机存档） · [项目总览](PROJECT_MAP.html) · [完整蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
 
 
 ## 2026-10-14：30分钟直接接口边界及一致性实测
@@ -1362,7 +1362,7 @@ RSS上限从单worker全额准入门槛改为运行保护线；无其他预约�
 
 采集周期身份及审计重复／错位／午休边界反例完成；独立工程复核通过，最终188项回归通过。三年以上可信分钟库仍未完成；下一步验证更长档案权限。费用0美元，Token未知。
 
-[本轮报告](TDX_PROGRAMMATIC_30MIN_20261014.html) · [项目总览](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
+本轮报告（本机存档） · [项目总览](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
 
 
 ## 2026-10-14：全市场15分钟有限并发采集
@@ -1371,12 +1371,12 @@ RSS上限从单worker全额准入门槛改为运行保护线；无其他预约�
 
 首批真实发现空表Parquet秒／毫秒dtype误判，3次失败触发停机；以显式离线repair绑定原计划及旧进度，保留原失败、调用预算及started_at，不重发。真实12任务复核通过：4复用、5新增、3空响应，共71424根。独立工程复核确认可继续原campaign；全量进度以实时网页和逐股清单为准，不将下载成功冒充日线全量一致。下一步完成剩余名单并审查空响应、不完整日和北交所缺口。Token未知，费用0美元。
 
-[实时进度](TDX_ALL_A_15MIN_20261014.html) · [项目总览](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
+实时进度（本机存档） · [项目总览](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
 
 
 ## 2026-10-14：按用户要求取消并删除BaoStock盘中数据
 
-确认原后台下载进程已退出，原计划已标记cancelled_by_user。删除项目BaoStock盘中目录及24份研究Parquet样本／比较副本，合计1706文件、227237711字节。保留既有SimTradeData日线、源码、报告和取消／删除清单。原历史收据引用不再代表可读取数据；不继续采集或启动替代来源。删除路径经项目内绝对路径及链接检查，结果目录不存在。详见[当前数据状态](INTRADAY_DATA_20261013.html)。
+确认原后台下载进程已退出，原计划已标记cancelled_by_user。删除项目BaoStock盘中目录及24份研究Parquet样本／比较副本，合计1706文件、227237711字节。保留既有SimTradeData日线、源码、报告和取消／删除清单。原历史收据引用不再代表可读取数据；不继续采集或启动替代来源。删除路径经项目内绝对路径及链接检查，结果目录不存在。详见当前数据状态（本机存档）。
 
 [项目总览](PROJECT_MAP.html) · [完整蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [施工计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设记录](BUILD_PROGRESS_20261006.md)
 
@@ -1385,7 +1385,7 @@ RSS上限从单worker全额准入门槛改为运行保护线；无其他预约�
 
 2026-10-14按用户要求打开独立可见PowerShell进度窗口，5秒刷新股票计数、K线根数及近期日志，核对持锁工作进程身份；退出、失败或3分钟无进度显示红色告警并本地记录。只观察原任务，关闭窗口不停止采集，不自动重启未知下载。单次真实验证正常，已有350只股票数据／2770144根（随后持续增长）；全量及日线一致性尚未完成，继续由原后台任务采集。
 
-[实时网页](TDX_ALL_A_15MIN_20261014.html) · [项目总览](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
+实时网页（本机存档） · [项目总览](PROJECT_MAP.html) · [系统蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [交付计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [建设进度](BUILD_PROGRESS_20261006.md)
 
 
 2026-10-14按用户要求移除进度终端响铃，重开静音观察窗口；文字告警和5秒刷新保留，未停止或重启采集。

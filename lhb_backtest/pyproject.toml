@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "a-share-quant-research-platform"
 version = "0.2.0"
-description = "Local A-share quantitative research, audited backtesting and bounded research workflows"
+description = "A-share quantitative research, simulated crypto replay and ETF data tools"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -30,7 +30,8 @@ tushare = ["tushare>=1.4.0"]
 dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "ruff>=0.4.0", "markdown-it-py>=3.0"]
 notebook = ["jupyter>=1.0.0", "ipykernel>=6.0.0"]
 research = ["scikit-learn>=1.4.0", "hmmlearn>=0.3.3,<0.4", "psutil>=5.9"]
-all = ["a-share-quant-research-platform[tushare,dev,notebook,research]"]
+etf = ["exchange-calendars>=4.5,<5"]
+all = ["a-share-quant-research-platform[tushare,dev,notebook,research,etf]"]
 
 [tool.setuptools.packages.find]
 where = ["."]

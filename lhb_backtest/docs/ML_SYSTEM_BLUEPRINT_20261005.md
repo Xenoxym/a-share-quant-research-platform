@@ -96,7 +96,7 @@
 
 ## 5. 总体架构：在现有底座上补齐研究层
 
-![总体系统架构](../research/ml_system_blueprint_20261005/diagrams/architecture.svg)
+![总体系统架构](diagrams/architecture.svg)
 
 上图的绿色部分主要复用现有能力，蓝色部分是新增研究层，橙色部分是检验与反馈。完整关系如下：
 
@@ -134,7 +134,7 @@
 
 当前主基准是周末决策、下个市场开盘执行，标签从下个执行开盘到再下一次周调仓开盘；节假日按日历寻址。它不是统一的“周一开盘到周五收盘”。新实验可改日频或持有期，但X的可用时点、Y的起止和账户规则必须一同声明。
 
-![信息可用时点](../research/ml_system_blueprint_20261005/diagrams/timeline.svg)
+![信息可用时点](diagrams/timeline.svg)
 
 没有实际发布时刻时，可以预先声明“该报告交易日之后一个完整市场日结束才视作可用”，再在之后开盘使用；这是延迟假设，不是历史发布时刻认证。另一组可检验次日开盘可用的假设，但必须披露来源与敏感性，不能在结果好时才挑延迟。
 
@@ -250,7 +250,7 @@ where(event_known,
 
 输出一个数不代表单独复制一列永久保存。公式可以延迟计算；共享子表达式只算一次。缓存键必须同时包括公式、快照、时点规则、名单和代码版本，不能只用名称。
 
-![表达式共享与血缘](../research/ml_system_blueprint_20261005/diagrams/dsl.svg)
+![表达式共享与血缘](diagrams/dsl.svg)
 
 “depth≤4、nodes≤20”等可以作为第一版复杂度预算；这是搜索工程规则，不是科学上保证四层最有效。首轮从浅层结构开始，复杂公式要证明相对简化公式的增量。
 
@@ -288,7 +288,7 @@ AlphaForge使用可微生成器和评分代理，说明这条路线可研究；�
 
 ## 11. 不同模型需要什么样的数据
 
-![多种输入表示](../research/ml_system_blueprint_20261005/diagrams/representations.svg)
+![多种输入表示](diagrams/representations.svg)
 
 | 表示 | 输入的具体样子 | 我们现在能怎样构建 |
 |---|---|---|
@@ -383,7 +383,7 @@ TRA和MASTER可以作为后续结构研究来源，而非立即照抄论文收�
 
 ## 16. 为什么不直接对一万个候选做全部完整回测？
 
-![候选筛选与账户检验](../research/ml_system_blueprint_20261005/diagrams/funnel.svg)
+![候选筛选与账户检验](diagrams/funnel.svg)
 
 可以对很多候选计算信号和组合代理，但不能把一万个完全不同的模型、每个多年份重训、多个费用账户和独立复核等同于一万个简单公式计算。
 
@@ -473,7 +473,7 @@ AQR公开研究把机器学习与组合经济目标、成本后的风险收益�
 
 ## 20. 代码具体怎样扩展：保留底座，新增接口
 
-![增量建设与现有模块](../research/ml_system_blueprint_20261005/diagrams/modules.svg)
+![增量建设与现有模块](diagrams/modules.svg)
 
 建议新增 `src/alpharesearch/`。名称可调整，责任边界应固定。下面全是待建模块。
 
@@ -648,11 +648,11 @@ P1建议先实现日线板型、龙虎榜浓度/不平衡/事件龄、财务代�
 
 ### 可追溯附件
 
-- [本机盘点JSON](../research/ml_system_blueprint_20261005/inventory.json)：表结构、行数、设备/依赖与核心源码哈希。
-- [候选特征目录JSON](../research/ml_system_blueprint_20261005/feature_catalog.json)：待实现定义与数据需求，不是已验证alpha。
-- [系统计划JSON](../research/ml_system_blueprint_20261005/blueprint.json)：模块、阶段、预算提案及证据边界。
-- [第一轮账户证据](../data/technical/analysis_evidence/de5a4458506f9f8f2675b86aa32923f48175c7e59a06ec99b598a36484bfb50d/REPORT.md)：对应登记实验 `exp-bba0768f6a98`。
-- [第二轮故障证据](../data/technical/analysis_evidence/5fe03fd093d3882c1d99e11a5696ba130a501059bfd0f285a5eab5fb7d70e639/REPORT.md)：对应登记实验 `exp-368f9b7ceaed`。
+- 本机盘点JSON（本机存档）：表结构、行数、设备/依赖与核心源码哈希。
+- 候选特征目录JSON（本机存档）：待实现定义与数据需求，不是已验证alpha。
+- 系统计划JSON（本机存档）：模块、阶段、预算提案及证据边界。
+- 第一轮账户证据（本机存档）：对应登记实验 `exp-bba0768f6a98`。
+- 第二轮故障证据（本机存档）：对应登记实验 `exp-368f9b7ceaed`。
 
 上述设计证据可事后归档文件完整性，不表示经过策略事前登记、收益数值重现或两个独立研究复核。
 

@@ -1,26 +1,37 @@
-# A-Share Quant Research Platform
+# Multi-Market Quant Research Platform
 
-**项目当前入口：** [架构、全部工作包、现在进度和下一步](lhb_backtest/docs/PROJECT_MAP.md)（[本机网页](lhb_backtest/docs/PROJECT_MAP.html)）。
+**English** · [简体中文](README.zh-CN.md)
 
-面向 A 股的本机量化研究平台：数据快照、特征和模型研究、组合账户回测、证据核查，以及有预算的研究任务与接力。
+A local Python workspace for testing trading ideas in China's A-share market. Follow a signal from the data available on the decision date to a simulated portfolio with cash, positions, fees and fills. The repository also includes a crypto event simulator and a daily-data tool for six US-listed ETFs.
 
-项目正在从早期龙虎榜事件回测扩展为完整研究系统。当前主要产品是 `lhb_backtest/src/technical` 工作台、`src/mlresearch` 机器学习层和 `src/researchops` 任务层。长期蓝图中的自动 Alpha 搜索、更多模型与数据治理能力仍需逐项建设。
+## Try it without market data
 
-- [安装、入口与当前能力](lhb_backtest/README.md)
-- [长期项目纲领](lhb_backtest/docs/PROJECT_CHARTER.md)
-- [研究雷达](lhb_backtest/docs/RESEARCH_RADAR.md)
-- [系统蓝图](lhb_backtest/docs/ML_SYSTEM_BLUEPRINT_20261005.md)
-- [Worker 入场与证据规则](lhb_backtest/docs/WORKER_GUIDE.md)
-- [公开交付与验证边界](lhb_backtest/docs/PUBLIC_DELIVERY.md)
+Use Python 3.12 in an activated virtual environment. From the root of this checkout, run the following commands.
 
-应用目录保留 `lhb_backtest`，Python 导入保留 `src.*` / `compat.*`，以兼容已有实验；产品和发行包名称已扩展为 `a-share-quant-research-platform`。原始行情、任务数据库、模型和私有研究结果不随公开源码交付。公开许可证尚待项目所有者选择；当前没有 MIT 或其他开源许可证授权。
+```sh
+cd lhb_backtest
+python -m pip install -e ".[research,dev]"
+python -X utf8 tools/start.py --list
+python -X utf8 tools/start.py ashare template
+```
 
-- [项目结构与总体蓝图审查](lhb_backtest/docs/LOCAL_STRUCTURE_REVIEW_20261006.md)
-- [当前建设与接续进度](lhb_backtest/docs/BUILD_PROGRESS_20261006.md)
+The last command prints a strategy you can inspect. Its default example ranks stocks monthly with a 252-session lookback and skips the most recent 21 sessions. The JSON exposes the portfolio size, commission, slippage and participation assumptions. Printing it requires no quotes and places no orders. [Installation and command guide](lhb_backtest/README.md)
 
-## 执行系统（2026-10-12）
+## Explore the source
 
-日常实验使用[统一计划入口](lhb_backtest/docs/EXECUTION_GUIDE.md)：持久进度、原实验恢复、有限预算和绑定证据的审计复用。固定检查由Python执行；关键代码与重要收益结论按范围复核。
+| Area | What you can do | Start here |
+| --- | --- | --- |
+| A-share research | Investigate price signals and exchange trading disclosures, simulate rebalancing and check portfolio accounting. | [Technical strategies and accounts](lhb_backtest/src/technical) · [Event examples](lhb_backtest/samples) |
+| A-share data quality | Check intraday bars against daily totals, aggregate within trading sessions and track when financial disclosures became available. | [Intraday comparison](lhb_backtest/src/data_sources/intraday_comparison.py) · [Disclosure metadata](lhb_backtest/src/ingestion/financial_publications.py) |
+| Features and models | Build five-session price and volume patterns, fit shape prototypes on training observations, and check when labels mature before evaluating scores. | [Five-day shapes](lhb_backtest/src/alpharesearch/multiday_shapes.py) · [Label timing](lhb_backtest/src/alpharesearch/horizon_clocks.py) · [Model research guide](lhb_backtest/docs/ML_RESEARCH_GUIDE.md) |
+| Crypto simulation | Replay time-stamped market events under explicit order, latency and cost assumptions. | [Event simulator](lhb_backtest/src/cryptoresearch) |
+| ETF data | Prepare a common daily panel for SPY, EFA, IEF, VNQ, DBC and BIL. Acquisition requires separate access to the source. | [ETF acquisition tool](lhb_backtest/tools/markets/global_assets/fetch_public_etfs.py) |
+| Experiment management | Register a bounded plan, follow saved progress and inspect evidence tied to each run. | [Execution guide](lhb_backtest/docs/EXECUTION_GUIDE.md) · [Task and evidence code](lhb_backtest/src/researchops) |
 
-- [重构方案、项目架构和14组原始工程来源](lhb_backtest/docs/EXECUTION_REFACTOR_PLAN_20261012.md)
-- [本次实际交付、测试与清理结果](lhb_backtest/docs/EXECUTION_REFACTOR_RESULTS_20261012.md)
+## Data and reproducibility
+
+The checkout contains source, configuration templates, synthetic tests and selected documentation. For historical runs, supply data you are authorized to use and record its dates, availability times and version. A useful strategy comparison runs both accounts over the same dates with the same fees and trading constraints, then compares returns and drawdowns. A model's ranking statistic alone cannot establish that result. [Data contract](lhb_backtest/docs/DATA_CONTRACT.md)
+
+Raw market data, trained models, account records and the original research database stay in the private workspace. Dated design and progress documents describe the checkout that existed when they were written. The owner has not selected a public software license. [Guide to the public source](lhb_backtest/docs/SOURCE_GUIDE.md)
+
+[Project map](lhb_backtest/docs/PROJECT_MAP.html) · [ML blueprint](lhb_backtest/docs/ML_SYSTEM_BLUEPRINT_20261005.html) · [Delivery plan](lhb_backtest/docs/CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [Build history](lhb_backtest/docs/BUILD_PROGRESS_20261006.md)

@@ -1,0 +1,2 @@
+# Keep CRLF bytes in Windows launchers, including in source ZIP archives.
+/*.cmd -text whitespace=cr-at-eol

@@ -234,10 +234,10 @@
 
 不是先删除全部检查，也不是再写一大套“检查检查过程”的助手。旧历史保留，新工作停止新增同类型的一次性链条。本次报告与统计已完成，公共入口替换和旧触发条件的调整还没有执行。
 
-统计依据：[代码量与检查触发清单](../research/autonomous_delivery_20261006/ML_CODE_VOLUME_CHECKS_20261011_01.json)。
+统计依据：代码量与检查触发清单（本机存档）。
 
 ## 依据和固定导航
 
-本地原始时间、意见记录去重规则、实际任务库实验清单与不可取得的用量字段，见[本次事实清单](../research/autonomous_delivery_20261006/ML_TIME_TOKEN_POSTMORTEM_FACTS_20261011_01.json)。原先时间明细见[上次24小时计算收据汇总](../research/autonomous_delivery_20261006/ML_CLARIFICATION_24H_TIME_AUDIT_20261011_01.json)。这些是项目内审查依据，不是外部机构审计或Token账单；研究原件继续留本机。
+本地原始时间、意见记录去重规则、实际任务库实验清单与不可取得的用量字段，见本次事实清单（本机存档）。原先时间明细见上次24小时计算收据汇总（本机存档）。这些是项目内审查依据，不是外部机构审计或Token账单；研究原件继续留本机。
 
 [当前总览](PROJECT_MAP.html) · [完整最大蓝图](ML_SYSTEM_BLUEPRINT_20261005.html) · [完整工作包计划](CODEX_PROJECT_DELIVERY_PLAN_20261005.html) · [详细建设记录](BUILD_PROGRESS_20261006.md)
